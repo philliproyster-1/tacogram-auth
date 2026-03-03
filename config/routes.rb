@@ -1,11 +1,10 @@
 Rails.application.routes.draw do
+  resources "users"
   resources "posts"
   resources "sessions"
-  resources "users"
-
-  get("/login", {:controller => "sessions", :action => "new"})
-  get("/logout", {:controller => "sessions", :action => "destroy"})
-
-  # TODO: map landing page (aka root route) to controller and action
-  # get("/", {:controller => "", :action => ""})
+  
+  get "/login", :controller => "sessions", :action => "new"
+  get "/logout", :controller => "sessions", :action => "destroy"
+  
+  root "posts#index" 
 end
